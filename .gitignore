@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+lumen.db
+run.out.log
+run.err.log
+static/uploads/*
+!static/uploads/.gitkeep

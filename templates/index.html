@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <span class="eyebrow">A Flask × Azure showcase</span>
+  <h1 class="hero-title">
+    Capture the <span class="neon">light</span>.<br />
+    Curate the <span class="neon-cyan">moment</span>.
+  </h1>
+  <p class="hero-sub">
+    A neon-soaked photo gallery powered by Flask, Cosmos DB and Blob Storage —
+    upload, organize and revisit your favorite frames.
+  </p>
+  <div class="hero-cta">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('upload') }}">Upload a photo</a>
+    <a class="btn btn-ghost btn-lg" href="#gallery">Browse gallery ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div><strong>{{ photos|length }}</strong><span>Photos</span></div>
+    <div><strong>{{ photos|map(attribute='tag')|unique|list|length }}</strong><span>Collections</span></div>
+    <div><strong>∞</strong><span>Memories</span></div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery-section">
+  <div class="section-head">
+    <h2>The Gallery</h2>
+    <span class="muted">{{ photos|length }} item{{ '' if photos|length == 1 else 's' }}</span>
+  </div>
+
+  {% if photos %}
+  <div class="masonry">
+    {% for p in photos %}
+    <a class="card glass" href="{{ url_for('detail', pid=p.id) }}" style="animation-delay: {{ loop.index0 * 60 }}ms">
+      <img src="{{ p.image_url }}" alt="{{ p.title }}" loading="lazy" />
+      <div class="card-overlay">
+        <span class="tag">#{{ p.tag }}</span>
+        <h3>{{ p.title }}</h3>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty glass">
+    <h3>No photos yet</h3>
+    <p>Your gallery is a blank canvas. Upload your first frame to bring it to life.</p>
+    <a class="btn btn-primary" href="{{ url_for('upload') }}">+ Upload your first photo</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

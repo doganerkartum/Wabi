@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Neon Passages</title>
+  <desc id="desc">Stylized alley scene with magenta and cyan lights.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111f" />
+      <stop offset="55%" stop-color="#10182f" />
+      <stop offset="100%" stop-color="#251337" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)" />
+  <polygon points="0,0 520,0 860,1000 0,1000" fill="#0c1326" />
+  <polygon points="1600,0 1080,0 740,1000 1600,1000" fill="#1a1230" />
+  <rect x="515" y="0" width="14" height="1000" fill="#23d5ff" opacity="0.9" />
+  <rect x="1071" y="0" width="14" height="1000" fill="#ff4aa5" opacity="0.9" />
+  <rect x="620" y="150" width="360" height="24" rx="12" fill="#fff0a8" opacity="0.9" />
+  <rect x="650" y="360" width="300" height="18" rx="9" fill="#23d5ff" opacity="0.8" />
+  <rect x="680" y="560" width="240" height="18" rx="9" fill="#ff4aa5" opacity="0.8" />
+  <circle cx="800" cy="800" r="92" fill="#0c1326" stroke="#fff0a8" stroke-width="10" />
+  <path d="M730 830 C780 760 820 760 870 830" fill="none" stroke="#23d5ff" stroke-width="10" stroke-linecap="round" />
+  <path d="M710 690 L890 690" stroke="#fff0a8" stroke-width="8" stroke-linecap="round" opacity="0.75" />
+  <text x="800" y="935" text-anchor="middle" fill="#ffffff" font-family="Verdana, sans-serif" font-size="74" letter-spacing="6">NEON PASSAGES</text>
+</svg>

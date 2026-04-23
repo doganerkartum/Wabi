@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ photo.title }} — LUMEN{% endblock %}
+{% block content %}
+<a class="back-link" href="{{ url_for('index') }}">← Back to gallery</a>
+
+<article class="detail glass">
+  <div class="detail-image">
+    <img src="{{ photo.image_url }}" alt="{{ photo.title }}" />
+  </div>
+  <div class="detail-body">
+    <span class="tag">#{{ photo.tag }}</span>
+    <h1>{{ photo.title }}</h1>
+    {% if photo.description %}
+      <p class="lead">{{ photo.description }}</p>
+    {% endif %}
+    <p class="muted small">Added {{ photo.created_at[:10] }}</p>
+
+    <div class="actions">
+      <a class="btn btn-ghost" href="{{ url_for('edit', pid=photo.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete', pid=photo.id) }}"
+            onsubmit="return confirm('Delete this photo permanently?');">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Drift Horizon</title>
+  <desc id="desc">Abstract desert horizon with layered shapes and a moon.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#203a43" />
+      <stop offset="50%" stop-color="#2c5364" />
+      <stop offset="100%" stop-color="#6b4f4f" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)" />
+  <circle cx="1280" cy="220" r="90" fill="#f5e5b8" opacity="0.95" />
+  <path d="M0 650 C220 560 420 700 610 620 S980 520 1180 630 S1430 730 1600 650 L1600 1000 L0 1000 Z" fill="#5c3d2e" />
+  <path d="M0 740 C230 690 420 790 620 730 S980 650 1160 730 S1410 820 1600 760 L1600 1000 L0 1000 Z" fill="#8f5f3d" />
+  <path d="M0 835 C250 785 460 860 700 820 S1090 760 1300 840 S1470 900 1600 870 L1600 1000 L0 1000 Z" fill="#d29c67" />
+  <path d="M240 590 C310 540 380 540 450 600 C375 620 305 620 240 590 Z" fill="#f5e5b8" opacity="0.8" />
+  <path d="M930 560 C1010 505 1100 515 1185 580 C1100 600 1015 605 930 560 Z" fill="#f5e5b8" opacity="0.7" />
+  <text x="90" y="915" fill="#fff7e6" font-family="Trebuchet MS, sans-serif" font-size="72">Drift Horizon</text>
+</svg>
