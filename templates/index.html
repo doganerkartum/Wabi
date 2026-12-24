@@ -1,50 +1,48 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  <span class="eyebrow">A Flask × Azure showcase</span>
-  <h1 class="hero-title">
-    Capture the <span class="neon">light</span>.<br />
-    Curate the <span class="neon-cyan">moment</span>.
-  </h1>
-  <p class="hero-sub">
-    A neon-soaked photo gallery powered by Flask, Cosmos DB and Blob Storage —
-    upload, organize and revisit your favorite frames.
-  </p>
-  <div class="hero-cta">
-    <a class="btn btn-primary btn-lg" href="{{ url_for('upload') }}">Upload a photo</a>
-    <a class="btn btn-ghost btn-lg" href="#gallery">Browse gallery ↓</a>
-  </div>
-  <div class="hero-stats">
-    <div><strong>{{ photos|length }}</strong><span>Photos</span></div>
-    <div><strong>{{ photos|map(attribute='tag')|unique|list|length }}</strong><span>Collections</span></div>
-    <div><strong>∞</strong><span>Memories</span></div>
+<section class="heading">
+  <div><h1>Asset library</h1><p>Review artwork, leave feedback and track approvals.</p></div>
+  <div class="summary">
+    <div><strong>Approval progress</strong><span>{{ counts.approved }} of {{ total }} approved</span></div>
+    <progress aria-label="Approval progress" value="{{ counts.approved }}" max="{{ total or 1 }}"></progress>
   </div>
 </section>
-
-<section id="gallery" class="gallery-section">
-  <div class="section-head">
-    <h2>The Gallery</h2>
-    <span class="muted">{{ photos|length }} item{{ '' if photos|length == 1 else 's' }}</span>
+<div class="tabs">
+  {% for key,label in [('', 'All assets')] + statuses.items()|list %}
+    <a href="{{ url_for('index',status=key,q=q,tag=tag,sort=order) }}" {% if state==key %}aria-current="page"{% endif %}>{{ label }} <b>{{ counts[key] if key else total }}</b></a>
+  {% endfor %}
+</div>
+<form class="filters" method="get">
+  <input type="hidden" name="status" value="{{ state }}">
+  <div class="search">
+    <button aria-label="Search"><svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg></button>
+    <input type="search" name="q" aria-label="Search assets" placeholder="Search assets…" value="{{ q }}">
   </div>
-
-  {% if photos %}
-  <div class="masonry">
-    {% for p in photos %}
-    <a class="card glass" href="{{ url_for('detail', pid=p.id) }}" style="animation-delay: {{ loop.index0 * 60 }}ms">
-      <img src="{{ p.image_url }}" alt="{{ p.title }}" loading="lazy" />
-      <div class="card-overlay">
-        <span class="tag">#{{ p.tag }}</span>
-        <h3>{{ p.title }}</h3>
+  <select name="tag" aria-label="Collection">
+    <option value="">All collections</option>
+    {% for t in tags %}<option {% if t==tag %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select>
+  <select name="sort" aria-label="Sort">
+    {% for key,label in [('new','Newest first'),('old','Oldest first'),('title','Title A–Z')] %}<option value="{{ key }}" {% if key==order %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <noscript><button>Apply</button></noscript>
+  {% if q or tag or state %}<a href="/">Reset</a>{% endif %}
+  <span>{{ photos|length }} asset{{ '' if photos|length==1 else 's' }}</span>
+</form>
+<section class="grid">
+  {% for p in photos %}
+    <a class="card" href="{{ url_for('detail',pid=p.id) }}">
+      <div class="cover"><img src="{{ p.image_url }}" alt="" loading="lazy"></div>
+      <div class="caption">
+        <div><h2>{{ p.title }}</h2><small>{{ p.tag }} &nbsp;·&nbsp; {{ p.created_at[:10] }}</small></div>
+        <span class="pill {{ p.status }}">{{ statuses[p.status] }}</span>
       </div>
     </a>
-    {% endfor %}
-  </div>
   {% else %}
-  <div class="empty glass">
-    <h3>No photos yet</h3>
-    <p>Your gallery is a blank canvas. Upload your first frame to bring it to life.</p>
-    <a class="btn btn-primary" href="{{ url_for('upload') }}">+ Upload your first photo</a>
-  </div>
-  {% endif %}
+    <div class="empty">
+      {% if total %}<h2>No matches</h2><a href="/">Clear filters</a>
+      {% else %}<h2>Your library is empty</h2><a href="/upload">Upload your first asset</a>{% endif %}
+    </div>
+  {% endfor %}
 </section>
 {% endblock %}

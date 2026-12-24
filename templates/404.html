@@ -1,9 +1,2 @@
 {% extends "base.html" %}
-{% block content %}
-<section class="empty glass" style="margin-top:6rem">
-  <h1 style="font-size:4rem;margin:0" class="neon">404</h1>
-  <h3>This frame doesn't exist</h3>
-  <p>The photo you're looking for has faded into the void.</p>
-  <a class="btn btn-primary" href="{{ url_for('index') }}">Back to gallery</a>
-</section>
-{% endblock %}
+{% block content %}<div class="empty"><h1>{{ code }}</h1><p>{{ message }}</p><a href="/">Return to library</a></div>{% endblock %}

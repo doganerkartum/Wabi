@@ -3,26 +3,30 @@
 {% block content %}
 <a class="back-link" href="{{ url_for('detail', pid=photo.id) }}">← Cancel</a>
 <section class="form-wrap">
-  <div class="form-card glass">
+  <div class="panel">
     <span class="eyebrow">Editing</span>
     <h1>{{ photo.title }}</h1>
 
-    <form method="post" class="form">
+    <form method="post" enctype="multipart/form-data" class="form">{% include "_csrf.html" %}
       <label class="field">
         <span>Title</span>
-        <input name="title" type="text" value="{{ photo.title }}" required />
+        <input name="title" maxlength="100" type="text" value="{{ photo.title }}" required />
       </label>
       <label class="field">
-        <span>Tag</span>
-        <input name="tag" type="text" value="{{ photo.tag }}" />
+        <span>Collection</span>
+        <input name="tag" maxlength="40" type="text" value="{{ photo.tag }}" />
       </label>
       <label class="field">
         <span>Description</span>
-        <textarea name="description" rows="5">{{ photo.description }}</textarea>
+        <textarea name="description" maxlength="2000" rows="5">{{ photo.description }}</textarea>
+      </label>
+      <label>Replace artwork (optional)
+        <input type="file" name="image" accept="image/png,image/webp,image/gif,image/jpeg">
+        <small>Replaces the current file permanently and reopens review. Feedback stays in the history.</small>
       </label>
       <div class="form-actions">
         <a class="btn btn-ghost" href="{{ url_for('detail', pid=photo.id) }}">Cancel</a>
-        <button class="btn btn-primary" type="submit">Save changes</button>
+        <button class="btn primary" type="submit">Save changes</button>
       </div>
     </form>
   </div>

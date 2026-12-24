@@ -1,25 +1,19 @@
-// LUMEN — small UI niceties
-document.addEventListener('DOMContentLoaded', () => {
-  // Auto-dismiss flash messages
-  document.querySelectorAll('.flash').forEach((el) => {
-    setTimeout(() => {
-      el.style.transition = 'opacity .4s, transform .4s';
-      el.style.opacity = '0';
-      el.style.transform = 'translateX(20px)';
-      setTimeout(() => el.remove(), 400);
-    }, 3500);
-  });
+document.querySelectorAll('.filters select').forEach(select => {
+  select.addEventListener('change', () => select.form.requestSubmit());
+});
 
-  // Dropzone visual state
-  const dz = document.getElementById('dropzone');
-  const fi = document.getElementById('fileInput');
-  if (dz && fi) {
-    fi.addEventListener('change', () => {
-      if (fi.files && fi.files[0]) {
-        dz.classList.add('has-file');
-        dz.querySelector('.drop-inner strong').textContent = fi.files[0].name;
-        dz.querySelector('.drop-inner span').textContent = 'Ready to upload';
-      }
-    });
+const input = document.querySelector('#fileInput');
+input?.addEventListener('change', () => {
+  document.querySelector('.drop-inner strong').textContent = input.files[0]?.name || 'Drop image here';
+});
+
+const note = document.querySelector('[name="note"]');
+note?.form.addEventListener('submit', event => {
+  if (event.submitter?.value === 'changes' && !note.value.trim()) {
+    event.preventDefault();
+    note.setCustomValidity('Describe the changes needed.');
+    note.reportValidity();
   }
 });
+note?.addEventListener('input', () => note.setCustomValidity(''));
+document.querySelectorAll('.flash.success').forEach(item => setTimeout(() => item.remove(), 4000));

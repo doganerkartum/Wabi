@@ -1,27 +1,36 @@
 {% extends "base.html" %}
-{% block title %}{{ photo.title }} — LUMEN{% endblock %}
+{% block title %}{{ photo.title }} · LUMEN{% endblock %}
 {% block content %}
-<a class="back-link" href="{{ url_for('index') }}">← Back to gallery</a>
-
-<article class="detail glass">
-  <div class="detail-image">
-    <img src="{{ photo.image_url }}" alt="{{ photo.title }}" />
-  </div>
-  <div class="detail-body">
-    <span class="tag">#{{ photo.tag }}</span>
-    <h1>{{ photo.title }}</h1>
-    {% if photo.description %}
-      <p class="lead">{{ photo.description }}</p>
-    {% endif %}
-    <p class="muted small">Added {{ photo.created_at[:10] }}</p>
-
+<a class="back-link" href="/">← Asset library</a>
+<article>
+  <section>
+    <a href="{{ photo.image_url }}"><img class="preview" alt="{{ photo.title }}" src="{{ photo.image_url }}"></a>
     <div class="actions">
-      <a class="btn btn-ghost" href="{{ url_for('edit', pid=photo.id) }}">Edit</a>
-      <form method="post" action="{{ url_for('delete', pid=photo.id) }}"
-            onsubmit="return confirm('Delete this photo permanently?');">
-        <button type="submit" class="btn btn-danger">Delete</button>
+      <small>{{ photo.tag }} · {{ photo.created_at[:10] }}</small>
+      <a href="{{ url_for('edit',pid=photo.id) }}">Edit</a>
+      <form method="post" action="{{ url_for('delete',pid=photo.id) }}" onsubmit="return confirm('Delete this asset and its review history permanently?')">
+        {% include "_csrf.html" %}<button class="danger">Delete</button>
       </form>
     </div>
-  </div>
+    <h1>{{ photo.title }}</h1><p>{{ photo.description }}</p>
+  </section>
+  <aside class="panel">
+    <span class="pill {{ state }}">{{ statuses[state] }}</span>
+    <h2>Review asset</h2>
+    <form class="form" method="post" action="{{ url_for('review',pid=photo.id) }}">
+      {% include "_csrf.html" %}
+      <label>Feedback<textarea rows="4" name="note" maxlength="500" placeholder="Required when requesting changes"></textarea></label>
+      <div class="actions">
+        {% for key,label in [('approved','Approve'),('changes','Request changes'),('pending','Reopen review')] %}
+          {% if key!=state %}<button class="btn {{ 'primary' if key=='approved' }}" name="status" value="{{ key }}">{{ label }}</button>{% endif %}
+        {% endfor %}
+      </div>
+    </form>
+    <h2>Review history</h2>
+    {% for event in photo.history|reverse %}
+      <div class="event"><strong>{{ statuses[event.status] }}</strong><p>{{ event.note }}</p><small>{{ event.at[:16]|replace('T',' ') }} UTC</small></div>
+    {% endfor %}
+    <div class="event">Added to review queue<br><small>{{ photo.created_at[:16]|replace('T',' ') }} UTC</small></div>
+  </aside>
 </article>
 {% endblock %}

@@ -3,27 +3,27 @@
 {% block content %}
 <a class="back-link" href="{{ url_for('index') }}">← Back</a>
 <section class="form-wrap">
-  <div class="form-card glass">
-    <span class="eyebrow">New photo</span>
-    <h1>Add to your gallery</h1>
-    <p class="muted">JPG, PNG, WEBP or GIF — up to 16 MB.</p>
+  <div class="panel">
+    <span class="eyebrow">New asset</span>
+    <h1>Upload asset</h1>
+    <p class="muted">JPG, PNG, WEBP or GIF — 16 MB request limit, 24 MP max.</p>
 
-    <form method="post" enctype="multipart/form-data" class="form">
+    <form method="post" enctype="multipart/form-data" class="form">{% include "_csrf.html" %}
       <label class="field">
         <span>Title</span>
-        <input name="title" type="text" required placeholder="A name for this frame" />
+        <input name="title" maxlength="100" type="text" required placeholder="A name for this frame" />
       </label>
       <label class="field">
-        <span>Tag / Collection</span>
-        <input name="tag" type="text" placeholder="e.g. portraits, travel, neon" />
+        <span>Collection</span>
+        <input name="tag" maxlength="40" type="text" placeholder="e.g. portraits, travel, neon" />
       </label>
       <label class="field">
         <span>Description</span>
-        <textarea name="description" rows="4" placeholder="Tell the story behind it…"></textarea>
+        <textarea name="description" maxlength="2000" rows="4" placeholder="Tell the story behind it…"></textarea>
       </label>
       <label class="field dropzone" id="dropzone">
         <span>Image</span>
-        <input id="fileInput" name="image" type="file" accept="image/*" required />
+        <input id="fileInput" name="image" type="file" accept="image/png,image/webp,image/gif,image/jpeg" required />
         <div class="drop-inner">
           <strong>Drop image here</strong>
           <span>or click to browse</span>
@@ -31,7 +31,7 @@
       </label>
       <div class="form-actions">
         <a class="btn btn-ghost" href="{{ url_for('index') }}">Cancel</a>
-        <button class="btn btn-primary" type="submit">Upload</button>
+        <button class="btn primary" type="submit">Upload</button>
       </div>
     </form>
   </div>
