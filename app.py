@@ -1,5 +1,5 @@
 """
-LUMEN — Creative Asset Review
+Wabi — Creative Asset Review
 Azure-ready: uses Cosmos DB for metadata and Blob Storage for image files.
 Falls back to local SQLite + local /static/uploads when Azure env vars are absent,
 so you can run it locally with zero config.
@@ -308,7 +308,7 @@ class AzureStore:
 
 store = AzureStore() if USE_AZURE else LocalStore()
 print(
-    f"[lumen] storage backend: {'Azure' if USE_AZURE else 'local SQLite + filesystem'}"
+    f"[wabi] storage backend: {'Azure' if USE_AZURE else 'local SQLite + filesystem'}"
 )
 
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Asset library · LUMEN{% endblock %}</title>
+  <title>{% block title %}Asset library · Wabi{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <a class="brand" href="/">
       <svg width="33" height="33" viewBox="-20 -20 40 40" aria-hidden="true">
         {% for i in range(12) %}<path transform="rotate({{ i*30 }})" d="M0 -5V-19" stroke="#f05222" stroke-width="4.3"/>{% endfor %}
-      </svg>LUMEN
+      </svg>Wabi
     </a>
     <span class="divider"></span><span class="studio">Review studio</span>
     <span class="backend">{{ backend }} workspace</span>
