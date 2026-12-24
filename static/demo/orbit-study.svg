@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#21213e"/>
+<circle cx="400" cy="225" r="172" fill="#f77c66"/>
+<circle cx="464" cy="186" r="128" fill="#21213e"/>
+<ellipse cx="400" cy="225" rx="245" ry="36" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="252" ry="39" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="259" ry="42" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="266" ry="45" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="273" ry="48" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="280" ry="51" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="287" ry="54" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="294" ry="57" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="301" ry="60" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="308" ry="63" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="315" ry="66" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="322" ry="69" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="329" ry="72" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="336" ry="75" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="343" ry="78" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="350" ry="81" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="357" ry="84" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="364" ry="87" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="371" ry="90" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<ellipse cx="400" cy="225" rx="378" ry="93" transform="rotate(-23 400 225)" stroke="#d3bdfc" fill="none"/>
+<circle cx="626" cy="90" r="29" fill="#ffe4a0"/>
+</svg>
