@@ -1,104 +1,86 @@
-# LUMEN - Flask Photo Gallery
+# Wabi
 
-A dark, glassmorphism-styled photo gallery built with **Flask**, designed to run on **Azure App Service** with **Cosmos DB** for metadata and **Azure Blob Storage** for images, while also running locally with **SQLite** and the local filesystem.
+[![Workspace tests](https://github.com/doganerkartum/Wabi/actions/workflows/tests.yml/badge.svg)](https://github.com/doganerkartum/Wabi/actions/workflows/tests.yml)
 
-> **Heads up:** This project is Azure-ready but not currently live. Azure costs money to keep running, and this app does not need to be online 24/7. The repo is set up so you can run it locally without any cloud credentials.
+Ever opened a folder full of files called `final.png`, `final_v2.png` and `final_for_real.png` and wondered which one actually got approved?
 
-## What Is This?
+Wabi is a little review studio for artwork. Drop in a draft, leave a note and see what's ready to go. When the artwork changes, the feedback sticks around and the new draft gets a fresh review.
 
-LUMEN is a photo gallery where you can upload, browse, edit, and delete photos. It was built as an Azure portfolio project, with a dark neon glassmorphism-style UI and a responsive layout.
+![Wabi library showing six pieces of artwork and their review status](docs/library.png)
 
-The demo images bundled with the project are placeholder artwork so fresh local runs are not empty, and that seed behavior can be turned off when you want to start with a blank gallery.
+## Take it for a spin
 
-## Tech Stack
+You'll need Python 3.12. The local demo comes with six illustrations, so you can jump straight in without an Azure account.
 
-- **Python / Flask** - backend and routing
-- **Azure App Service** - hosting when deployed
-- **Azure Cosmos DB** - stores photo metadata such as title, tag, and description
-- **Azure Blob Storage** - stores the actual image files
-- **SQLite + local filesystem** - automatic fallback when Azure is not configured, so local development works with no extra setup
-
-## Run Locally
-
-No Azure account is needed for local development. If Azure environment variables are not set, the app automatically falls back to SQLite and a local uploads folder.
-
-```bash
-# 1. Clone the repo and set up a virtual environment
+```sh
+git clone https://github.com/doganerkartum/Wabi.git
+cd Wabi
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+```
 
-# 2. Install dependencies
-pip install -r requirements.txt
+Activate the environment with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS and Linux. Then run
 
-# 3. Start the app
+```sh
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Then open [http://localhost:5000](http://localhost:5000).
+Open [localhost:5000](http://localhost:5000) and pick **Solar Echo**.
 
-On a fresh local run, the app seeds a few bundled demo images so the gallery is not empty for new clones.
+## A quick lap around the studio
 
-If you want a blank local gallery instead, set `SEED_DEMO_PHOTOS=false` before starting the app.
+1. **Leave a note.** Try “Could we get a little more contrast between the hills?” and hit **Request changes**.
+2. **Bring in a revision.** Open **Changes requested**, pick the same piece and choose **Edit**. Attach a new image and save. The piece moves back to **In review**.
+3. **Give it the green light.** Click **Approve** and head back to the library. The progress bar updates, and you can still read the earlier feedback.
 
-## Deploy to Azure
+![Solar Echo with a change request and review history](docs/review.png)
 
-If you want to host this on Azure:
+One heads-up before you try this with your own work. Replacing an upload removes the previous file. Wabi keeps the notes and decisions, so keep your original artwork somewhere safe.
 
-1. Create an **App Service (Python 3.11)**, a **Cosmos DB (Core / NoSQL)** account, and a **Storage Account**.
-2. In App Service -> **Configuration** -> **Application settings**, add these environment variables:
+<details>
+<summary>Curious how it looks on a phone?</summary>
 
-   | Key | Purpose |
-   |-----|---------|
-   | `COSMOS_URI` | Cosmos DB endpoint |
-   | `COSMOS_KEY` | Cosmos DB primary key |
-   | `COSMOS_DB` | Database name, default `lumen` |
-   | `COSMOS_CONTAINER` | Container name, default `photos` |
-   | `AZURE_STORAGE_CONNECTION_STRING` | Blob Storage connection string |
-   | `BLOB_CONTAINER` | Blob container name, default `photos` |
-   | `FLASK_SECRET` | Secret string for Flask sessions |
+<img src="docs/mobile.png" width="320" alt="Wabi on mobile with two rows of review filters and a single column of artwork">
 
-3. Set the startup command:
+</details>
 
-   ```
-   gunicorn --bind=0.0.0.0 --timeout 600 app:app
-   ```
+## A few things worth poking at
 
-4. Deploy via `az webapp up`, GitHub Actions, or the VS Code Azure extension.
+- **Open the same draft in two tabs.** Approve it in one, then try changing it in the other. The second tab gets an HTTP 409 so it can't quietly undo the first decision.
+- **Bookmark a filtered view.** Search across titles, descriptions and collections. The filters and sort order live in the URL, so you can come back to the same queue.
+- **Try a blank library.** Set `SEED_DEMO_PHOTOS=false` before the first run to skip the sample artwork.
 
-## Features
+## Under the hood
 
-- Upload photos with a title, tag, and description
-- Browse a gallery grid with hover overlays
-- Open a detail page for each photo
-- Edit title, tag, and description after upload
-- Delete photos
-- Automatically switch between Azure storage and local storage depending on environment variables
-- Responsive UI with flash messages and a custom 404 page
-- Optional seeded demo images for first-run local previews
+Flask and Jinja render the pages. A small bit of JavaScript handles filters, file selection and feedback prompts. The lettering is Permanent Marker and Nunito, both [served locally](static/fonts).
 
-## Project Structure
+| | Local setup | Azure setup |
+| --- | --- | --- |
+| Artwork | `static/uploads/` | Blob Storage |
+| Metadata and review history | SQLite | Cosmos DB |
+| Conflicting edits | Conditional updates with a version number | Conditional writes with an ETag |
 
-```text
-app.py                  # Main Flask app and storage layer (Azure / local)
-requirements.txt
-templates/
-  base.html             # Shared layout
-  index.html            # Gallery homepage
-  detail.html           # Single photo page
-  upload.html           # Upload form
-  edit.html             # Edit form
-  404.html              # Error page
-static/
-  css/style.css         # Glassmorphism and neon design system
-  demo/                 # Bundled demo images for fresh local runs
-  js/app.js             # Client-side interactions
-  uploads/              # Local fallback for uploaded files
+Pillow checks the image format against the file extension and decodes the first frame. Uploads accept JPG, PNG, GIF and WebP, with a 24 MP image limit and a 16 MiB request limit. Forms use session-bound CSRF tokens.
+
+### Running the tests
+
+```sh
+python -m unittest -v
 ```
 
-## Contributing
+The [test suite](test_app.py) uses temporary databases and mocks Cosmos DB writes. GitHub Actions runs it on pushes and pull requests. Live Azure integration needs a separate check.
 
-Pull requests are welcome. If you find a bug or have an idea for an improvement, open an issue or submit a PR.
+<details>
+<summary>Setting up Azure or bringing an older gallery along?</summary>
 
-## License
+Wabi reads process environment variables directly. Use [.env.example](.env.example) as a reference. Set `COSMOS_URI`, `COSMOS_KEY` and `AZURE_STORAGE_CONNECTION_STRING` together to switch to Azure. Set a strong, stable `FLASK_SECRET` across workers and check the startup log for the active storage backend.
 
-MIT - Feel free to play
+The original database names are intentional. Existing galleries still use `lumen.db` locally and `lumen` as the default Cosmos database. Back up your data before the first run. Wabi adds review history and version columns to existing SQLite galleries on startup.
+
+The default Cosmos container is `photos` with partition key `/id`. The blob container also defaults to `photos`. Override these with `COSMOS_DB`, `COSMOS_CONTAINER` and `BLOB_CONTAINER`.
+
+For Linux App Service, use `gunicorn --bind=0.0.0.0:8000 app:app`.
+
+</details>
+
+**Before sharing a workspace publicly**, add sign-in, permissions and private file delivery. Right now anyone who can reach the app can edit or delete artwork, and the Azure adapter expects publicly readable blobs. Stick to demo artwork for now. Large libraries will also need database-side filtering and pagination.
